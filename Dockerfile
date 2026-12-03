@@ -15,13 +15,16 @@ RUN ant dist
 # Konfiguration entpacken
 RUN mkdir -p /build/config && unzip dist/*.zip -d /build/config
 
+# Validator-JAR versionsunabhaengig bereitstellen (Version kommt aus _vendor/.../abu-validator-provider.xml)
+RUN cp /build/lib/validator-*-standalone.jar /build/validator.jar
+
 # --- Runtime ---
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
 # Validator JAR und Konfiguration aus Builder kopieren
-COPY --from=builder /build/lib/validator-1.6.0-standalone.jar validator.jar
+COPY --from=builder /build/validator.jar validator.jar
 COPY --from=builder /build/config /app/config
 
 EXPOSE 8080
