@@ -3,14 +3,33 @@
 All notable changes to the Validator Configuration for XRechnung and this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
-<!--
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
--->
 
-## UNRELEASED
+## 2026-08-31
 
-This release is compatible with XRechnung ?.?.?
+This release is compatible with XRechnung 3.0
 
+### Added
+
+* custom level "error" for `CII-SR-465` and `CII-SR-466`
+* custom level "information" for `CII-SR-475` and `CII-SR-476` because both rules have a wrong rule context in CEN Schematron 1.3.16 (see https://github.com/ConnectingEurope/eInvoicing-EN16931/issues/508); replaced by BR-TMP-4 and BR-TMP-5 in XRechnung Schematron
+
+### Changed
+
+* Using [CEN Schematron Rules 1.3.16](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.16)
+* Using [KoSIT Validator v1.6.3](https://github.com/itplr-kosit/validator/releases/tag/v1.6.3)
+* dummy IBANs in test files
+* Updated abu to xsbi-0.5.0-SNAPSHOT
+* Split `src/test/instances` into `processing-valid` and `processing-error`
+* A document that could not be processed is no longer assessed as "Es wird empfohlen das
+  Dokument zurückzuweisen" but as "Das Dokument sollte nicht automatisiert angenommen werden"
+
+### Fixed
+
+* Various fixes to the build system
+
+### Removed
+
+* generated `src/report.sch.xsl` from version control
 
 ## 2026-01-31
 
